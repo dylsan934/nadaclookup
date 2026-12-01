@@ -3,7 +3,7 @@
 - Weekly repair uses immutable release staging and service-only transactional RPC stages; a current pointer advances only after all stages succeed.
 - Release detection and download/validation are independent of predecessor completion; private append-only attempts and two-hour stage deadlines prevent hidden stalls, while review actions never finalize or queue notifications.
 - Finalized release-linked Movers are immutable and public consistency checks include counts and rankings, so legacy jobs cannot silently overwrite verified comparisons.
-- Historical repair runs never write nadac_drugs; scheduler cutover requires separate deployment authorization so repair cannot change searchable prices or existing cron behavior.
+- Historical repair runs never write nadac_drugs; verified weekly orchestration lives in weekly-scheduler.server.ts behind managed cron authentication, advances one chronological release per invocation, and never invokes email senders.
 - Digest preparations remain private and permanently preview-only; the unsafe legacy digest schedule is paused, while import schedules remain unchanged. Legacy sender retirement is blocked until the migrated app is published and verified.
 - Saved-drug email events use service-only finalized-release validation, an activation cutoff, private account eligibility checks and atomic event-to-queue handoff; this prevents stale, historical, preference-bypassing and duplicate sends.
 - Weekly authenticated server functions use weeklyBearer client middleware and verified admin roles before importing privileged clients.

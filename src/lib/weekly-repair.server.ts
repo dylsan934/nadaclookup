@@ -10,7 +10,8 @@ export function cmsReleaseUrl(date: string) {
 }
 
 /** Review phase: no publication, history writes, billing reads, alerts or email queue calls. */
-export async function validateCmsRelease(db: SupabaseClient<Database>, date: string) {
+export async function validateCmsRelease(db: SupabaseClient<Database>, date: string, options: {historical?: boolean} = {}) {
+ const historical=options.historical ?? true;
   if (date === '2026-10-28') {
     const response = await fetch(cmsReleaseUrl('2026-10-21'), { signal: AbortSignal.timeout(60_000) });
     if (!response.ok) throw new Error('October 21 baseline verification unavailable');
@@ -49,7 +50,7 @@ export async function validateCmsRelease(db: SupabaseClient<Database>, date: str
     const checksum = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(csv))), n => n.toString(16).padStart(2, '0')).join('');
     const { data: previous, error: previousError } = await db.from('nadac_import_runs').select('id').eq('source_date', new Date(Date.parse(`${date}T00:00:00Z`) - 7 * 86400000).toISOString().slice(0, 10)).limit(1).maybeSingle();
     if (previousError) throw previousError;
-    const { data: runId, error: beginError } = await db.rpc('nadac_begin_run', { p_source: date, p_checksum: checksum, p_expected: records.length, ...(previous ? { p_previous: previous.id } : {}), p_historical: true, p_baseline: false });
+    const { data: runId, error: beginError } = await db.rpc('nadac_begin_run', { p_source: date, p_checksum: checksum, p_expected: records.length, ...(previous ? { p_previous: previous.id } : {}), p_historical: historical, p_baseline: false });
     if (beginError || !runId) throw new Error('CMS artifact requires review');
     stage = 'search';
     for (let i = 0; i < records.length; i += 1000) {
