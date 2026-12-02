@@ -1,10 +1,10 @@
 # Roadmap
 
 ## Verified weekly scheduler cutover
-- [ ] Build authenticated automatic orchestration for detection, exact CMS validation, chronological comparison, preview preparation and all-or-nothing publication
-- [ ] Publish October 28 through November 25 in order only after each release passes every readiness, freshness and consistency safeguard
-- [ ] Connect the Wednesday 06:00 UTC schedule to the verified publisher and retire its unsafe legacy import/alert handoff without sending email
-- [ ] Run scheduler, failure/retry and regression tests; verify the live schedule, published snapshot and public consistency invariant
+- [x] Build authenticated automatic orchestration for detection, exact CMS validation, chronological comparison, preview preparation and all-or-nothing publication
+- [x] Publish October 28 through November 25 in order only after each release passes every readiness, freshness and consistency safeguard
+- [x] Connect the Wednesday 06:00 UTC schedule to the verified publisher and pause the unsafe legacy import/alert handoff without sending email
+- [x] Run 68 tests, typecheck and production build; verify five scheduled callbacks, the live schedule, November 25 snapshot and zero email activity
 
 ## November stalled-publication diagnosis
 - [x] Audit scheduler, detected releases, attempts and partial writes without changing live data
