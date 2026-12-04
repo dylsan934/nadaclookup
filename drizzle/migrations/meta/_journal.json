@@ -71,6 +71,13 @@
       "when": 1794974729888,
       "tag": "0009_mark_review_ready_releases",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796425021746,
+      "tag": "0010_finalize_skips_unchanged_history_rows",
+      "breakpoints": true
     }
   ]
 }

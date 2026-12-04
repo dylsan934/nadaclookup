@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { z } from 'zod';
 import { authenticateCronRequest } from '@/integrations/supabase/cron-auth';
+import { describePublicationError } from '@/lib/publication-error';
 
 const bodySchema=z.object({}).strict();
 const headers={'Cache-Control':'private, no-store'};
@@ -16,7 +17,7 @@ export const Route=createFileRoute('/api/public/weekly-nadac-publish')({
    const result=await publishNextVerifiedRelease(supabaseAdmin);
    return Response.json({ok:true,...result},{headers});
   }catch(error) {
-   console.error('Verified weekly publication failed',error instanceof Error ? error.message : 'Unknown error');
+   console.error('Verified weekly publication failed',describePublicationError(error));
    return Response.json({ok:false,error:'Verified release did not publish. Review the private stage history.'},{status:500,headers});
   }
  }}},

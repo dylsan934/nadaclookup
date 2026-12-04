@@ -1,5 +1,14 @@
 # Roadmap
 
+## December 2 stalled-publication repair
+- [x] Diagnose the first automatic Wednesday run: download, validation, comparison and digest all completed, the final publication step failed and nothing retried it, so the site stayed on November 25
+- [x] Retry the same verified publisher through the managed schedule; December 2 published with 30,157 NDCs and is live
+- [x] Make the publication step write only prices that differ from searchable history (migration 0010) so it finishes well inside the job's time window
+- [x] Add a six-hourly safety-net invocation of the same verified publisher so a failed Wednesday run recovers on its own
+- [x] Report the real database reason for a failed publication attempt instead of "Unknown error"; 72 tests pass
+- [ ] Confirm the first fully unattended run publishes December 2026-12-09 06:00 UTC (blocker: time)
+- [ ] Publish so the improved failure reporting reaches the live server logs (blocker: publishing decision)
+
 ## Verified weekly scheduler cutover
 - [x] Build authenticated automatic orchestration for detection, exact CMS validation, chronological comparison, preview preparation and all-or-nothing publication
 - [x] Publish October 28 through November 25 in order only after each release passes every readiness, freshness and consistency safeguard
