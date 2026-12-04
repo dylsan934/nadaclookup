@@ -22,6 +22,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           count?: number
           created_at?: string
@@ -46,6 +47,7 @@ export type Database = {
           name: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           color?: string | null
           created_at?: string
@@ -73,6 +75,7 @@ export type Database = {
           status: string
           template_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -105,6 +108,7 @@ export type Database = {
           transactional_email_ttl_minutes: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auth_email_ttl_minutes?: number
           batch_size?: number
@@ -133,6 +137,7 @@ export type Database = {
           token: string
           used_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -160,6 +165,7 @@ export type Database = {
           source_file_date: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           effective_date: string
@@ -187,6 +193,7 @@ export type Database = {
           activated_at: string | null
           id: number
         }
+        ComputedFields: never
         Insert: {
           activated_at?: string | null
           id?: number
@@ -210,6 +217,7 @@ export type Database = {
           pricing_unit: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           drug_name: string
@@ -274,12 +282,13 @@ export type Database = {
           source_url: string | null
           started_at: string
           status: string
-          top_decreases: Json
-          top_increases: Json
+          top_decreases: NonNullable<Json>
+          top_increases: NonNullable<Json>
           total_changed: number
           unchanged_count: number
           validation_status: string
         }
+        ComputedFields: never
         Insert: {
           active_stage?: string | null
           added_count?: number
@@ -317,8 +326,8 @@ export type Database = {
           source_url?: string | null
           started_at?: string
           status?: string
-          top_decreases?: Json
-          top_increases?: Json
+          top_decreases?: NonNullable<Json>
+          top_increases?: NonNullable<Json>
           total_changed?: number
           unchanged_count?: number
           validation_status?: string
@@ -360,8 +369,8 @@ export type Database = {
           source_url?: string | null
           started_at?: string
           status?: string
-          top_decreases?: Json
-          top_increases?: Json
+          top_decreases?: NonNullable<Json>
+          top_increases?: NonNullable<Json>
           total_changed?: number
           unchanged_count?: number
           validation_status?: string
@@ -381,6 +390,7 @@ export type Database = {
           current_run_id: string | null
           id: number
         }
+        ComputedFields: never
         Insert: {
           current_run_id?: string | null
           id?: number
@@ -410,6 +420,7 @@ export type Database = {
           pricing_unit: string
           run_id: string
         }
+        ComputedFields: never
         Insert: {
           drug_name: string
           effective_date: string
@@ -451,6 +462,7 @@ export type Database = {
           run_id: string
           stage: string
         }
+        ComputedFields: never
         Insert: {
           id?: never
           occurred_at?: string
@@ -483,7 +495,7 @@ export type Database = {
       }
       nadac_saved_drug_events: {
         Row: {
-          content: Json
+          content: NonNullable<Json>
           id: string
           in_app_alert_id: string | null
           queued_at: string | null
@@ -491,8 +503,9 @@ export type Database = {
           saved_drug_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          content: Json
+          content: NonNullable<Json>
           id?: string
           in_app_alert_id?: string | null
           queued_at?: string | null
@@ -501,7 +514,7 @@ export type Database = {
           user_id: string
         }
         Update: {
-          content?: Json
+          content?: NonNullable<Json>
           id?: string
           in_app_alert_id?: string | null
           queued_at?: string | null
@@ -532,6 +545,7 @@ export type Database = {
           sent_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           drug_name: string
           id?: string
@@ -582,6 +596,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -634,6 +649,7 @@ export type Database = {
           rule_name_snapshot: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           actual_reimbursement?: number | null
           created_at?: string
@@ -692,6 +708,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           adjustment_type?: Database["public"]["Enums"]["reimbursement_adjustment_type"]
           cost_basis?: Database["public"]["Enums"]["reimbursement_cost_basis"]
@@ -735,6 +752,7 @@ export type Database = {
           id: string
           saved_drug_id: string
         }
+        ComputedFields: never
         Insert: {
           category_id: string
           created_at?: string
@@ -777,6 +795,7 @@ export type Database = {
           notes: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           alerts_enabled?: boolean
           calculator_qty?: number | null
@@ -811,6 +830,7 @@ export type Database = {
           metadata: Json | null
           reason: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -834,6 +854,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -858,6 +879,7 @@ export type Database = {
           run_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content_identity: string
           eligibility: string
@@ -893,18 +915,19 @@ export type Database = {
           id: string
           previous_date: string
           run_id: string | null
-          top_decreases: Json
-          top_increases: Json
+          top_decreases: NonNullable<Json>
+          top_increases: NonNullable<Json>
           total_changed: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           effective_date: string
           id?: string
           previous_date: string
           run_id?: string | null
-          top_decreases?: Json
-          top_increases?: Json
+          top_decreases?: NonNullable<Json>
+          top_increases?: NonNullable<Json>
           total_changed?: number
         }
         Update: {
@@ -913,8 +936,8 @@ export type Database = {
           id?: string
           previous_date?: string
           run_id?: string | null
-          top_decreases?: Json
-          top_increases?: Json
+          top_decreases?: NonNullable<Json>
+          top_increases?: NonNullable<Json>
           total_changed?: number
         }
         Relationships: [
@@ -944,6 +967,7 @@ export type Database = {
           run_id: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "nadac_release_records_run_id_fkey"
@@ -958,7 +982,7 @@ export type Database = {
     Functions: {
       can_save_drug: { Args: { p_user_id: string }; Returns: boolean }
       compute_weekly_movers: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           cur_date: string
           drug_name: string
@@ -974,7 +998,10 @@ export type Database = {
         Args: { message_id: number; queue_name: string }
         Returns: boolean
       }
-      email_queue_dispatch: { Args: never; Returns: undefined }
+      email_queue_dispatch: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       enqueue_email: {
         Args: { payload: Json; queue_name: string }
         Returns: number
@@ -986,7 +1013,10 @@ export type Database = {
         }
         Returns: boolean
       }
-      increment_calc_usage: { Args: never; Returns: number }
+      increment_calc_usage: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       move_to_dlq: {
         Args: {
           dlq_name: string
@@ -1020,16 +1050,16 @@ export type Database = {
         Args: { p_event: string; p_payload: Json }
         Returns: Json
       }
-      nadac_expire_runs: { Args: never; Returns: number }
+      nadac_expire_runs: { Args: Record<PropertyKey, never>; Returns: number }
       nadac_fail_run: {
         Args: { p_reason: string; p_run: string; p_stage: string }
         Returns: undefined
       }
       nadac_finalize_run: { Args: { p_run: string }; Returns: undefined }
       nadac_link_previous: { Args: { p_run: string }; Returns: undefined }
-      nadac_ndc_count: { Args: never; Returns: number }
+      nadac_ndc_count: { Args: Record<PropertyKey, never>; Returns: number }
       nadac_pipeline_status: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           active_stage: string | null
           added_count: number
@@ -1067,8 +1097,8 @@ export type Database = {
           source_url: string | null
           started_at: string
           status: string
-          top_decreases: Json
-          top_increases: Json
+          top_decreases: NonNullable<Json>
+          top_increases: NonNullable<Json>
           total_changed: number
           unchanged_count: number
           validation_status: string
@@ -1085,8 +1115,11 @@ export type Database = {
         Returns: number
       }
       nadac_prepare_saved_alert: { Args: { p_saved: string }; Returns: string }
-      nadac_public_invariant: { Args: never; Returns: Json }
-      nadac_public_status: { Args: never; Returns: Json }
+      nadac_public_invariant: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      nadac_public_status: { Args: Record<PropertyKey, never>; Returns: Json }
       nadac_saved_alert_preview: { Args: { p_saved: string }; Returns: Json }
       nadac_stage_records: {
         Args: { p_records: Json; p_run: string }
