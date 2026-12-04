@@ -7,9 +7,9 @@ export function describePublicationError(error: unknown): string {
   if (error && typeof error === 'object') {
     const record = error as Record<string, unknown>;
     const parts = [
-      typeof record.code === 'string' || typeof record.code === 'number' ? String(record.code) : '',
-      typeof record.message === 'string' ? record.message : '',
-      typeof record.details === 'string' ? record.details : '',
+      typeof record['code'] === 'string' || typeof record['code'] === 'number' ? String(record['code']) : '',
+      typeof record['message'] === 'string' ? record['message'] : '',
+      typeof record['details'] === 'string' ? record['details'] : '',
     ].filter(Boolean);
     if (parts.length) return parts.join(' · ');
     try {
